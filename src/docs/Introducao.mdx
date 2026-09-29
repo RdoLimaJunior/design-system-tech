@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introdução" />
+
+# Portfolio Design System
+
+Playbook de componentes do time — MUI 7 com temas por produto. Tema atual: **tearis** (usado pela Vitrine Virtual Portfolio).
+
+## Como usar num projeto
+
+```bash
+npm i @portfolio/design-system @mui/material @emotion/react @emotion/styled
+```
+
+```tsx
+import '@portfolio/design-system/fonts';
+import { DesignSystemProvider, AppShell, PageHeader } from '@portfolio/design-system';
+
+<DesignSystemProvider theme="tearis">
+  <App />
+</DesignSystemProvider>
+```
+
+## Regras
+
+1. **Telas não importam `@mui/material` direto** — só `@portfolio/design-system`. Precisa de algo que não existe aqui? Crie o componente aqui (com story) ou peça ao time do DS.
+2. **Nada de cor literal** — sempre um token (`brand`, `neutral`, `statusColors`, `semantic`...) ou uma cor do tema (`primary.main`, `text.secondary`). O ESLint bloqueia hex solto.
+3. **Todo componente nasce com story**, documentando props e variações.
+4. **Mudou algo público? Changeset** (`npm run changeset`).
+
+## Seções
+
+- **Fundamentos** — cores, tipografia, tokens.
+- **Estrutura** — AppShell, Sidebar, PageHeader, FilterBar, EmptyState, ConfirmationModal.
+- **Governança** — componentes que materializam regras de negócio da Vitrine: status (RN-07), Proposta (RN-06), IA (RN-17), provisório (RN-09/RN-03), alterações pendentes (RN-10).

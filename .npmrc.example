@@ -1,0 +1,4 @@
+# Copie para .npmrc e ajuste para o feed do Azure Artifacts da Portfolio.
+# Veja: Azure DevOps > Artifacts > Connect to feed > npm
+@portfolio:registry=https://pkgs.dev.azure.com/<ORGANIZACAO>/_packaging/<FEED>/npm/registry/
+always-auth=true
