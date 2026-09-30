@@ -32,6 +32,14 @@ export {
 export { EmptyState, type EmptyStateProps } from './components/EmptyState/EmptyState';
 export { ConfirmationModal, type ConfirmationModalProps } from './components/ConfirmationModal/ConfirmationModal';
 export { DataTable, type DataTableProps } from './components/DataTable/DataTable';
+export {
+  GridActionsCellItem,
+  type GridColDef,
+  type GridFilterModel,
+  type GridPaginationModel,
+  type GridRenderCellParams,
+  type GridSortModel,
+} from '@mui/x-data-grid';
 
 // Status e governança (regras de negócio da Vitrine)
 export { StatusBadge, type StatusBadgeProps } from './components/StatusBadge/StatusBadge';
