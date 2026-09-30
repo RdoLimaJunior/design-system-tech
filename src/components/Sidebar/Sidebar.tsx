@@ -1,7 +1,8 @@
 import { useState, type ComponentType, type ReactNode } from 'react';
 import { Avatar, Box, Button, ButtonBase, Collapse, IconButton, Tooltip, Typography } from '@mui/material';
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, LogOut, type LucideProps } from 'lucide-react';
-import { gradients, neutral } from '../../theme/tokens';
+import { brandVar as brand, gradients, neutralVar as neutral, sidebarTones } from '../../theme/tokens';
+import { useThemeName } from '../../theme/ThemeNameContext';
 
 export interface SidebarItem {
   id: string;
@@ -32,19 +33,28 @@ export interface SidebarProps {
   onNavigate: (item: Omit<SidebarItem, 'children'>) => void;
   expanded: boolean;
   onToggle: () => void;
-  width: number;
+  width: number | string;
   /** Logo para sidebar expandida e recolhida (cada produto passa a sua). */
   logo?: { expanded: ReactNode; collapsed: ReactNode; onClick?: () => void };
   user?: SidebarUser;
+  /** Tom da sidebar: "brand" (degradê escuro, Tearis) ou "light" (clara, Vitrine). Padrão: pelo tema em uso. */
+  tone?: 'brand' | 'light';
   /** Quando informado, o bloco do usuário vira um botão (ex.: abrir "Meu perfil"). */
   onUserClick?: () => void;
   /** Nome acessível do bloco do usuário quando ele é clicável. */
   userActionLabel?: string;
   onLogout?: () => void;
+  /** Área fixa acima do bloco do usuário (ex.: barra de acessibilidade). Recebe se o menu está aberto. */
+  footer?: ReactNode | ((expanded: boolean) => ReactNode);
+  /** Dentro de uma gaveta (celular): sem posição fixa e sem botão de recolher. */
+  embedded?: boolean;
 }
 
 /** Navegação lateral recolhível, com degradê da marca. Origem: Tearis (generalizada — sem rotas fixas). */
-export function Sidebar({ items, activeId, onNavigate, expanded, onToggle, width, logo, user, onUserClick, userActionLabel = 'Meu perfil', onLogout }: SidebarProps) {
+export function Sidebar({ items, activeId, onNavigate, expanded, onToggle, width, logo, user, tone, onUserClick, userActionLabel = 'Meu perfil', onLogout, footer, embedded = false }: SidebarProps) {
+  const nomeDoTema = useThemeName();
+  const light = (tone ?? (nomeDoTema === 'vitrine' ? 'light' : 'brand')) === 'light';
+  const t = sidebarTones[light ? 'light' : 'brand'];
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
 
   const navSx = (active: boolean) => ({
@@ -56,9 +66,12 @@ export function Sidebar({ items, activeId, onNavigate, expanded, onToggle, width
     py: 1,
     gap: 1.5,
     borderRadius: 2,
-    bgcolor: active ? neutral[0] : 'transparent',
-    color: active ? 'primary.main' : 'rgba(255,255,255,0.85)',
-    '&:hover': { bgcolor: active ? neutral[0] : 'rgba(255,255,255,0.1)', color: active ? 'primary.main' : neutral[0] },
+    bgcolor: active ? t.activeBg : 'transparent',
+    color: active ? t.activeText : t.text,
+    fontWeight: active && light ? 700 : undefined,
+    // Sidebar clara: barra de destaque à esquerda do item ativo.
+    boxShadow: active && light ? `inset 3px 0 0 ${brand.tealDark}` : undefined,
+    '&:hover': { bgcolor: active ? t.activeBg : t.hoverBg, color: active ? t.activeText : t.hoverText },
   });
 
   const renderLeaf = (item: Omit<SidebarItem, 'children'>, small = false) => {
@@ -109,25 +122,26 @@ export function Sidebar({ items, activeId, onNavigate, expanded, onToggle, width
       component="nav"
       sx={{
         width,
-        background: gradients.sidebar,
+        background: light ? neutral[0] : gradients.sidebar,
+        borderRight: light ? `1px solid ${neutral[200]}` : undefined,
         height: '100vh',
-        position: 'fixed',
+        position: embedded ? 'relative' : 'fixed',
         left: 0,
         top: 0,
         zIndex: (t) => t.zIndex.drawer,
         display: 'flex',
         flexDirection: 'column',
         transition: (t) => t.transitions.create('width', { easing: t.transitions.easing.sharp, duration: t.transitions.duration.enteringScreen }),
-        boxShadow: 4,
+        boxShadow: light ? 'none' : 4,
       }}
     >
-      <IconButton
+      {!embedded && <IconButton
         onClick={onToggle}
         aria-label={expanded ? 'Recolher menu' : 'Expandir menu'}
-        sx={{ position: 'absolute', top: 12, right: -16, zIndex: 1, width: 32, height: 32, bgcolor: neutral[0], color: 'primary.main', boxShadow: 2, '&:hover': { bgcolor: neutral[100] } }}
+        sx={{ position: 'absolute', top: 12, right: -16, zIndex: 1, width: 32, height: 32, bgcolor: neutral[0], color: 'primary.main', boxShadow: 2, border: light ? `1px solid ${neutral[200]}` : undefined, '&:hover': { bgcolor: neutral[100] } }}
       >
         {expanded ? <ChevronLeft size={18} /> : <ChevronRight size={18} />}
-      </IconButton>
+      </IconButton>}
 
       {logo && (
         <Box
@@ -145,11 +159,11 @@ export function Sidebar({ items, activeId, onNavigate, expanded, onToggle, width
             <Box key={it.id} sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
               {novaSecao &&
                 (expanded && it.section ? (
-                  <Typography variant="overline" component="p" sx={{ m: 0, mt: 1.5, px: 2, color: 'rgba(255,255,255,0.6)', lineHeight: 2 }}>
+                  <Typography variant="overline" component="p" sx={{ m: 0, mt: 1.5, px: 2, color: t.section, lineHeight: 2 }}>
                     {it.section}
                   </Typography>
                 ) : (
-                  <Box role="separator" sx={{ my: 1, mx: expanded ? 2 : 1, borderTop: '1px solid rgba(255,255,255,0.15)' }} />
+                  <Box role="separator" sx={{ my: 1, mx: expanded ? 2 : 1, borderTop: `1px solid ${t.separator}` }} />
                 ))}
               {it.children?.length ? renderGroup(it) : renderLeaf(it)}
             </Box>
@@ -157,8 +171,14 @@ export function Sidebar({ items, activeId, onNavigate, expanded, onToggle, width
         })}
       </Box>
 
+      {footer && (
+        <Box sx={{ px: 1, py: 1, borderTop: `1px solid ${t.separator}`, display: 'flex', justifyContent: 'center' }}>
+          {typeof footer === 'function' ? footer(expanded) : footer}
+        </Box>
+      )}
+
       {user && (
-        <Box sx={{ borderTop: '1px solid rgba(255,255,255,0.1)', bgcolor: 'rgba(0,0,0,0.1)', p: expanded ? 2 : 1, mt: 'auto' }}>
+        <Box sx={{ borderTop: `1px solid ${t.userBorder}`, bgcolor: t.userBg, p: expanded ? 2 : 1, mt: 'auto' }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, justifyContent: expanded ? 'flex-start' : 'center' }}>
             <Tooltip title={!expanded && onUserClick ? userActionLabel : ''} placement="right" arrow>
               <ButtonBase
@@ -166,21 +186,21 @@ export function Sidebar({ items, activeId, onNavigate, expanded, onToggle, width
                 onClick={onUserClick}
                 disabled={!onUserClick}
                 aria-label={onUserClick ? userActionLabel : undefined}
-                sx={{ display: 'flex', alignItems: 'center', gap: 1.5, minWidth: 0, flex: expanded ? 1 : 'none', textAlign: 'left', borderRadius: 2, p: 0.5, m: -0.5, '&:hover': onUserClick ? { bgcolor: 'rgba(255,255,255,0.1)' } : undefined, '&.Mui-disabled': { opacity: 1 } }}
+                sx={{ display: 'flex', alignItems: 'center', gap: 1.5, minWidth: 0, flex: expanded ? 1 : 'none', textAlign: 'left', borderRadius: 2, p: 0.5, m: -0.5, '&:hover': onUserClick ? { bgcolor: t.hoverBg } : undefined, '&.Mui-disabled': { opacity: 1 } }}
               >
-                <Avatar src={user.avatarUrl} alt={user.name} sx={{ width: 40, height: 40, border: '2px solid rgba(255,255,255,0.5)' }}>
+                <Avatar src={user.avatarUrl} alt={user.name} sx={{ width: 40, height: 40, border: `2px solid ${t.avatarBorder}` }}>
                   {user.name.charAt(0)}
                 </Avatar>
                 {expanded && (
                   <Box sx={{ overflow: 'hidden' }}>
-                    <Typography variant="body2" sx={{ color: neutral[0], fontWeight: 700 }} noWrap>{user.name}</Typography>
-                    {user.email && <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.7)' }} noWrap>{user.email}</Typography>}
+                    <Typography variant="body2" sx={{ color: t.name, fontWeight: 700 }} noWrap>{user.name}</Typography>
+                    {user.email && <Typography variant="caption" sx={{ color: t.email }} noWrap>{user.email}</Typography>}
                   </Box>
                 )}
               </ButtonBase>
             </Tooltip>
             {expanded && onLogout && (
-              <IconButton onClick={onLogout} aria-label="Sair" sx={{ ml: 'auto', color: 'rgba(255,255,255,0.7)', '&:hover': { color: neutral[0], bgcolor: 'rgba(239,68,68,0.2)' } }}>
+              <IconButton onClick={onLogout} aria-label="Sair" sx={{ ml: 'auto', color: t.logout, '&:hover': { color: t.logoutHover, bgcolor: t.logoutHoverBg } }}>
                 <LogOut size={18} />
               </IconButton>
             )}

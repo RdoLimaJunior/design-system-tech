@@ -1,6 +1,6 @@
 import { Chip, Tooltip } from '@mui/material';
 import { Sparkles } from 'lucide-react';
-import { semantic } from '../../theme/tokens';
+import { semanticVar as semantic } from '../../theme/tokens';
 
 export interface AiBadgeProps {
   /** Padrão: "Gerado por IA — revisar". */

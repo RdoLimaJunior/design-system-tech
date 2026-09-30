@@ -79,8 +79,9 @@ export const radius = {
 } as const;
 
 export const layout = {
-  sidebarCollapsed: 80,
-  sidebarExpanded: 256,
+  /** Em rem, para acompanhar o zoom de texto (acessibilidade). */
+  sidebarCollapsed: '5rem',
+  sidebarExpanded: '16rem',
 } as const;
 
 /**
@@ -98,9 +99,78 @@ export const sizes = {
   map: { nodeWidth: 180, nodeHeight: 100, columnGap: 56, rowGap: 56, laneHeader: 32, laneGap: 16, spread: 6, labelFont: 11 },
 } as const;
 
+/** Superfícies do tema "vitrine": fundo claro; a marca só onde comunica (ação principal, seleção, status). */
+export const surfaces = {
+  canvas: neutral[50],
+  /** Fundo do item ativo da sidebar clara: o verde-azulado da marca a 10%. */
+  tealTint: '#E9F3F2',
+} as const;
+
+/** Cores da sidebar por tom: "brand" (degradê escuro do Tearis) e "light" (Vitrine). */
+export const sidebarTones = {
+  brand: {
+    text: 'rgba(255,255,255,0.85)',
+    hoverText: neutral[0],
+    activeBg: neutral[0],
+    activeText: 'primary.main',
+    hoverBg: 'rgba(255,255,255,0.1)',
+    section: 'rgba(255,255,255,0.6)',
+    separator: 'rgba(255,255,255,0.15)',
+    userBorder: 'rgba(255,255,255,0.1)',
+    userBg: 'rgba(0,0,0,0.1)',
+    avatarBorder: 'rgba(255,255,255,0.5)',
+    name: neutral[0],
+    email: 'rgba(255,255,255,0.7)',
+    logout: 'rgba(255,255,255,0.7)',
+    logoutHover: neutral[0],
+    logoutHoverBg: 'rgba(239,68,68,0.2)',
+  },
+  light: {
+    text: 'var(--ds-n-700)',
+    hoverText: 'text.primary',
+    activeBg: 'var(--ds-teal-tint)',
+    activeText: 'primary.main',
+    hoverBg: 'var(--ds-n-100)',
+    section: 'var(--ds-n-500)',
+    separator: 'var(--ds-n-200)',
+    userBorder: 'var(--ds-n-200)',
+    userBg: 'var(--ds-n-50)',
+    avatarBorder: 'var(--ds-n-200)',
+    name: 'text.primary',
+    email: 'var(--ds-n-500)',
+    logout: 'var(--ds-n-500)',
+    logoutHover: 'error.main',
+    logoutHoverBg: 'var(--ds-error-bg)',
+  },
+} as const;
+
 /** Degradê da sidebar (navy → teal claro). */
 export const gradients = {
   sidebar: `linear-gradient(180deg, ${brand.navy} 0%, ${brand.tealLight} 100%)`,
 } as const;
 
 export type StatusTone = keyof typeof statusColors | 'neutral';
+
+/**
+ * Modo escuro (30/09/2026): os tokens de cor que os componentes usam viram variáveis CSS (`--ds-*`) definidas em
+ * `themeVars.ts` para claro e escuro. Na escala `neutral` o escuro é invertido (0 = superfície, 950 = texto forte).
+ * Contrastes medidos (WCAG AA): texto 15:1, texto secundário 6,5:1, borda de campo ≥ 3:1.
+ */
+const scale = <T extends Record<string, unknown>>(prefix: string, obj: T) =>
+  Object.fromEntries(Object.keys(obj).map((k) => [k, `var(--ds-${prefix}-${k})`])) as { [K in keyof T]: string };
+
+export const neutralVar = scale('n', neutral);
+export const statusVar = {
+  success: scale('success', statusColors.success),
+  warning: scale('warning', statusColors.warning),
+  error: scale('error', statusColors.error),
+  info: scale('info', statusColors.info),
+};
+export const semanticVar = {
+  ai: scale('ai', semantic.ai),
+  proposal: statusVar.warning,
+  provisional: scale('provisional', semantic.provisional),
+};
+export const brandVar = { navy: 'var(--ds-navy)', celeste: 'var(--ds-celeste)', tealDark: 'var(--ds-teal)', tealTint: 'var(--ds-teal-tint)' } as const;
+/** Borda de campo e de botão de contorno: 3:1 contra a superfície (WCAG 1.4.11). */
+export const fieldBorderVar = 'var(--ds-field-border)';

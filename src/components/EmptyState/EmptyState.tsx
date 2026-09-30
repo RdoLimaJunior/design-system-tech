@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Box, Button, Typography } from '@mui/material';
 import { Inbox } from 'lucide-react';
-import { neutral } from '../../theme/tokens';
+import { neutralVar as neutral } from '../../theme/tokens';
 
 export interface EmptyStateProps {
   title: string;

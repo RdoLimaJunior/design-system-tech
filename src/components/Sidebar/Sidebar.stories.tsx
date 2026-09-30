@@ -39,7 +39,7 @@ const meta: Meta<typeof Sidebar> = {
 export default meta;
 type S = StoryObj<typeof Sidebar>;
 
-function Demo({ startExpanded, startActive }: { startExpanded: boolean; startActive: string }) {
+function Demo({ startExpanded, startActive, tone }: { startExpanded: boolean; startActive: string; tone?: 'brand' | 'light' }) {
   const [expanded, setExpanded] = useState(startExpanded);
   const [active, setActive] = useState(startActive);
   return (
@@ -51,6 +51,7 @@ function Demo({ startExpanded, startActive }: { startExpanded: boolean; startAct
         expanded={expanded}
         onToggle={() => setExpanded((e) => !e)}
         width={expanded ? layout.sidebarExpanded : layout.sidebarCollapsed}
+        tone={tone}
         logo={{ expanded: <Logo />, collapsed: <Logo small /> }}
         user={{ name: 'Consultor Portfolio', email: 'consultor@portfolio.com.br' }}
         onUserClick={() => setActive('perfil')}
@@ -63,3 +64,6 @@ function Demo({ startExpanded, startActive }: { startExpanded: boolean; startAct
 export const Expandida: S = { render: function Render() { return <Demo startExpanded startActive="dashboard" />; } };
 export const Recolhida: S = { render: function Render() { return <Demo startExpanded={false} startActive="dashboard" />; } };
 export const SubitemAtivo: S = { name: 'Subitem ativo (grupo abre sozinho)', render: function Render() { return <Demo startExpanded startActive="oportunidades" />; } };
+
+export const ClaraVitrine: S = { name: 'Clara (tema vitrine)', render: function Render() { return <Demo startExpanded startActive="projetos" tone="light" />; } };
+export const ClaraRecolhida: S = { name: 'Clara recolhida', render: function Render() { return <Demo startExpanded={false} startActive="projetos" tone="light" />; } };

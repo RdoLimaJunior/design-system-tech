@@ -1,6 +1,6 @@
 import { Box, Button, Dialog, DialogActions, IconButton, Typography } from '@mui/material';
 import { TriangleAlert, X } from 'lucide-react';
-import { neutral, statusColors } from '../../theme/tokens';
+import { neutralVar as neutral, statusVar as statusColors } from '../../theme/tokens';
 
 export interface ConfirmationModalProps {
   open: boolean;

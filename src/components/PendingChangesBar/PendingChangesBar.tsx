@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Box, Button, Paper, Slide, Typography } from '@mui/material';
-import { brand, neutral } from '../../theme/tokens';
+import { brandVar as brand, neutralVar as neutral } from '../../theme/tokens';
 
 export interface PendingChangesBarProps {
   /** Quantidade de campos alterados e ainda não salvos. 0 esconde a barra. */

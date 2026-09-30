@@ -1,6 +1,6 @@
 import { Chip, Tooltip } from '@mui/material';
 import { TriangleAlert } from 'lucide-react';
-import { semantic } from '../../theme/tokens';
+import { semanticVar as semantic } from '../../theme/tokens';
 
 export interface ProposalBadgeProps {
   /** "pending" = em avaliação; "conflict" = o alvo mudou desde a criação (controle otimista, RN-06). */

@@ -1,5 +1,5 @@
 import { Box, Chip } from '@mui/material';
-import { brand, neutral, radius } from '../../theme/tokens';
+import { brandVar as brand, neutralVar as neutral, radius } from '../../theme/tokens';
 
 export interface FilterChipOption {
   value: string;
@@ -40,7 +40,7 @@ export function FilterChips({ options, value, onChange, ariaLabel }: FilterChips
                       ml: 1,
                       px: 0.75,
                       borderRadius: `${radius.pill}px`,
-                      bgcolor: active ? 'common.white' : neutral[150],
+                      bgcolor: active ? neutral[0] : neutral[150],
                       color: active ? brand.navy : neutral[700],
                       fontWeight: 600,
                     }}

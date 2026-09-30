@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import { Box, Button, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { Calendar, FileSpreadsheet, FileText, LayoutGrid, LayoutList, Plus, SquareKanban } from 'lucide-react';
-import { fileTypeColors, neutral } from '../../theme/tokens';
+import { fileTypeColors, neutralVar as neutral } from '../../theme/tokens';
+import { useThemeName } from '../../theme/ThemeNameContext';
 
 export type ViewMode = 'list' | 'grid' | 'calendar' | 'kanban';
 
@@ -22,6 +23,13 @@ export interface PageHeaderProps {
   onAdd?: () => void;
   /** Ações extras à direita. */
   actions?: ReactNode;
+  /** Trilha de navegação acima do título (ex.: <Breadcrumbs>). */
+  breadcrumbs?: ReactNode;
+  /**
+   * "plain": cabeçalho solto (Tearis). "bar": barra de comandos — faixa branca fixa no topo da área de conteúdo, com título à
+   * esquerda e comandos à direita. Padrão: pelo tema em uso.
+   */
+  variant?: 'plain' | 'bar';
 }
 
 const viewIcons: Record<ViewMode, ReactNode> = {
@@ -46,13 +54,19 @@ export function PageHeader({
   addButtonLabel,
   onAdd,
   actions,
+  breadcrumbs,
+  variant,
 }: PageHeaderProps) {
+  const nomeDoTema = useThemeName();
+  const bar = (variant ?? (nomeDoTema === 'vitrine' ? 'bar' : 'plain')) === 'bar';
   const hasExport = Boolean(onExportPdf || onExportExcel);
   const hasViews = Boolean(viewMode && onViewModeChange);
   const outlinedSx = { bgcolor: neutral[0], color: 'text.primary', borderColor: neutral[200] };
 
+  const tamanho = bar ? ('small' as const) : undefined;
   return (
     <Box
+      component={bar ? 'header' : 'div'}
       sx={{
         display: 'flex',
         justifyContent: 'space-between',
@@ -60,11 +74,25 @@ export function PageHeader({
         flexDirection: { xs: 'column', md: 'row' },
         gap: 2,
         mb: 3,
+        // Barra de comandos: cobre a largura da área de conteúdo (sangra o respiro do AppShell) e fica no topo ao rolar.
+        ...(bar && {
+          position: 'sticky',
+          top: 0,
+          zIndex: 10,
+          mx: { xs: -2, md: -3 },
+          mt: { xs: -2, md: -3 },
+          px: { xs: 2, md: 3 },
+          py: 1.5,
+          bgcolor: 'background.paper',
+          borderBottom: 1,
+          borderColor: 'divider',
+        }),
       }}
     >
       <Box>
+        {breadcrumbs && <Box sx={{ mb: 0.5 }}>{breadcrumbs}</Box>}
         <Stack direction="row" spacing={1.5} alignItems="center">
-          <Typography variant="h5" component="h1" sx={{ letterSpacing: 0.5, textTransform: 'uppercase' }}>
+          <Typography variant="h5" component="h1" sx={bar ? { fontSize: '1.25rem' } : { letterSpacing: 0.5, textTransform: 'uppercase' }}>
             {title}
           </Typography>
           {badge}
@@ -81,12 +109,12 @@ export function PageHeader({
         {hasExport && (
           <Stack direction="row" spacing={1}>
             {onExportPdf && (
-              <Button variant="outlined" startIcon={<FileText size={18} color={fileTypeColors.pdf} />} onClick={onExportPdf} sx={outlinedSx}>
+              <Button variant="outlined" size={tamanho} startIcon={<FileText size={18} color={fileTypeColors.pdf} />} onClick={onExportPdf} sx={outlinedSx}>
                 PDF
               </Button>
             )}
             {onExportExcel && (
-              <Button variant="outlined" startIcon={<FileSpreadsheet size={18} color={fileTypeColors.excel} />} onClick={onExportExcel} sx={outlinedSx}>
+              <Button variant="outlined" size={tamanho} startIcon={<FileSpreadsheet size={18} color={fileTypeColors.excel} />} onClick={onExportExcel} sx={outlinedSx}>
                 Excel
               </Button>
             )}
@@ -120,7 +148,7 @@ export function PageHeader({
           </ToggleButtonGroup>
         )}
         {addButtonLabel && onAdd && (
-          <Button variant="contained" startIcon={<Plus size={20} />} onClick={onAdd} sx={{ fontWeight: 700 }}>
+          <Button variant="contained" size={tamanho} startIcon={<Plus size={20} />} onClick={onAdd} sx={{ fontWeight: 700 }}>
             {addButtonLabel}
           </Button>
         )}

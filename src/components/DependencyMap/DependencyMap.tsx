@@ -1,6 +1,6 @@
 import { Box, Button, ButtonBase, Stack, Typography } from '@mui/material';
 import { useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { brand, neutral, radius, semantic, sizes, typography } from '../../theme/tokens';
+import { brandVar as brand, neutralVar as neutral, radius, semanticVar as semantic, sizes, typography } from '../../theme/tokens';
 
 /** Força da ligação: obrigatória, sugestão ou vinda de fora do sistema. */
 export type DependencyKind = 'strong' | 'weak' | 'external';
@@ -404,7 +404,7 @@ export function DependencyMap({ lanes, nodes, edges, ariaLabel, columns = 4, sel
                     {n.caption}
                   </Typography>
                   {n.badge && (
-                    <Box component="span" sx={{ px: 0.75, borderRadius: `${radius.pill}px`, bgcolor: brand.tealDark, color: 'common.white', fontSize: '0.625rem', fontWeight: 700 }}>
+                    <Box component="span" sx={{ px: 0.75, borderRadius: `${radius.pill}px`, bgcolor: 'primary.main', color: 'primary.contrastText', fontSize: '0.625rem', fontWeight: 700 }}>
                       {n.badge}
                     </Box>
                   )}

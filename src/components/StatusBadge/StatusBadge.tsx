@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Box, Chip } from '@mui/material';
-import { neutral, statusColors, type StatusTone } from '../../theme/tokens';
+import { neutralVar as neutral, statusVar as statusColors, type StatusTone } from '../../theme/tokens';
 
 export interface StatusBadgeProps {
   /** Texto exibido. */

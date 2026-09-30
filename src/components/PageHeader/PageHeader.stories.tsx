@@ -31,3 +31,8 @@ export const Completo: S = {
 
 export const ComProposta: S = { args: { badge: <ProposalBadge />, onExportPdf: () => {} } };
 export const SoTitulo: S = {};
+
+export const BarraDeComandos: S = {
+  name: 'Barra de comandos (tema vitrine)',
+  args: { variant: 'bar', breadcrumbs: <span>Projetos / Mapeamento de Processos</span>, addButtonLabel: 'Novo processo', onAdd: () => {}, onExportPdf: () => {} },
+};

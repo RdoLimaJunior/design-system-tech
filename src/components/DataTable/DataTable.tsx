@@ -1,7 +1,7 @@
 import { DataGrid, type GridColDef, type GridRowIdGetter, type GridRowsProp, type GridValidRowModel } from '@mui/x-data-grid';
 import { ptBR } from '@mui/x-data-grid/locales';
 import { Box } from '@mui/material';
-import { neutral, radius } from '../../theme/tokens';
+import { neutralVar as neutral, radius } from '../../theme/tokens';
 import { EmptyState } from '../EmptyState/EmptyState';
 
 export interface DataTableProps<R extends GridValidRowModel = GridValidRowModel> {

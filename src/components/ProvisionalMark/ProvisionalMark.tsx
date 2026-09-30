@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Box, Tooltip } from '@mui/material';
-import { semantic } from '../../theme/tokens';
+import { semanticVar as semantic } from '../../theme/tokens';
 
 export interface ProvisionalMarkProps {
   /** O valor exibido (ex.: nível de maturidade). */
