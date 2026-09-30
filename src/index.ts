@@ -21,6 +21,10 @@ export { Sidebar, type SidebarProps, type SidebarItem, type SidebarUser } from '
 export { PageHeader, type PageHeaderProps, type ViewMode } from './components/PageHeader/PageHeader';
 export { FilterBar, type FilterBarProps } from './components/FilterBar/FilterBar';
 export { FilterChips, type FilterChipsProps, type FilterChipOption } from './components/FilterChips/FilterChips';
+export { StatCardGrid, type StatCardGridProps } from './components/StatCardGrid/StatCardGrid';
+export { SearchFilterBar, type SearchFilterBarProps } from './components/SearchFilterBar/SearchFilterBar';
+export { SimpleTable, type SimpleTableProps, type SimpleTableColumn } from './components/SimpleTable/SimpleTable';
+export { CardGrid, type CardGridProps } from './components/CardGrid/CardGrid';
 export {
   DependencyMap,
   type DependencyMapProps,
