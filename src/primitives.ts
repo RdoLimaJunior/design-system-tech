@@ -9,6 +9,7 @@ export {
   Avatar,
   Box,
   Button,
+  ButtonBase,
   Card,
   CardActionArea,
   CardActions,
