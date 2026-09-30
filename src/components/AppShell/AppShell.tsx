@@ -59,7 +59,7 @@ export function AppShell({ children, menuLabel = 'Abrir menu', onNavigate, logo,
             anchor="right"
             open={gaveta}
             onClose={() => setGaveta(false)}
-            slotProps={{ paper: { sx: { width: layout.sidebarWidth, maxWidth: '85vw', backgroundImage: 'none' } } }}
+            slotProps={{ paper: { sx: { width: layout.sidebarWidth, maxWidth: '85vw', boxSizing: 'border-box', overflowX: 'hidden', backgroundImage: 'none' } } }}
           >
             {menu}
           </Drawer>
@@ -67,7 +67,7 @@ export function AppShell({ children, menuLabel = 'Abrir menu', onNavigate, logo,
       ) : (
         <Drawer
           variant="permanent"
-          sx={{ width: layout.sidebarWidth, flexShrink: 0, '& .MuiDrawer-paper': { width: layout.sidebarWidth, boxSizing: 'border-box', backgroundColor: 'background.paper', backgroundImage: 'none' } }}
+          sx={{ width: layout.sidebarWidth, flexShrink: 0, '& .MuiDrawer-paper': { width: layout.sidebarWidth, maxWidth: '100%', boxSizing: 'border-box', overflowX: 'hidden', backgroundColor: 'background.paper', backgroundImage: 'none' } }}
         >
           {menu}
         </Drawer>

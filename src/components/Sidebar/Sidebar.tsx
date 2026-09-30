@@ -1,7 +1,6 @@
 import { useState, type ComponentType, type ReactNode } from 'react';
 import { Avatar, Box, Divider, IconButton, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Menu, MenuItem, Stack, Typography } from '@mui/material';
 import { LogOut, MoreVertical, UserRound, type LucideProps } from 'lucide-react';
-import { layout } from '../../theme/tokens';
 
 export interface SidebarItem {
   id: string;
@@ -35,7 +34,7 @@ export interface SidebarProps {
   onUserClick?: () => void;
   userActionLabel?: string;
   onLogout?: () => void;
-  /** Largura; padrão em rem para acompanhar o zoom de texto. */
+  /** Largura. Padrão 100%: quem manda na largura é a gaveta onde o menu está (o `AppShell`), nunca o menu, senão ele estoura a gaveta e cria rolagem horizontal. */
   width?: number | string;
 }
 
@@ -44,7 +43,7 @@ export interface SidebarProps {
  * bloco do usuário com menu "⋮". Largura fixa de 240px (15rem), sem recolher. O `AppShell` o põe numa gaveta
  * permanente (desktop e tablet) ou numa gaveta aberta pela barra superior (celular).
  */
-export function Sidebar({ items, secondaryItems = [], activeId, onNavigate, logo, footer, user, onUserClick, userActionLabel = 'Meu perfil', onLogout, width = layout.sidebarWidth }: SidebarProps) {
+export function Sidebar({ items, secondaryItems = [], activeId, onNavigate, logo, footer, user, onUserClick, userActionLabel = 'Meu perfil', onLogout, width = '100%' }: SidebarProps) {
   const [ancora, setAncora] = useState<HTMLElement | null>(null);
 
   const lista = (itens: SidebarItem[], rotulo: string) => (
@@ -68,7 +67,7 @@ export function Sidebar({ items, secondaryItems = [], activeId, onNavigate, logo
   );
 
   return (
-    <Box component="nav" aria-label="Navegação principal" sx={{ width, height: '100%', display: 'flex', flexDirection: 'column', bgcolor: 'background.paper' }}>
+    <Box component="nav" aria-label="Navegação principal" sx={{ width, maxWidth: '100%', minWidth: 0, height: '100%', display: 'flex', flexDirection: 'column', bgcolor: 'background.paper', overflowX: 'hidden' }}>
       {logo && (
         <Box
           onClick={logo.onClick}
@@ -78,7 +77,7 @@ export function Sidebar({ items, secondaryItems = [], activeId, onNavigate, logo
         </Box>
       )}
       <Divider />
-      <Box sx={{ overflow: 'auto', flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
+      <Box sx={{ overflowY: 'auto', overflowX: 'hidden', flexGrow: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
         <Stack sx={{ flexGrow: 1, p: 1, justifyContent: 'space-between' }}>
           {lista(items, 'Menu principal')}
           {secondaryItems.length > 0 && lista(secondaryItems, 'Menu do sistema')}
