@@ -5,6 +5,7 @@
 // Layout e texto
 export {
   Alert,
+  AppBar,
   Avatar,
   Box,
   Button,
@@ -24,6 +25,7 @@ export {
   Paper,
   Skeleton,
   Stack,
+  Toolbar,
   Tooltip,
   Typography,
 } from '@mui/material';
@@ -41,7 +43,10 @@ export { Accordion, AccordionDetails, AccordionSummary, Badge, Drawer, Snackbar,
 export { Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 
 // Diálogo e lista
-export { Dialog, DialogActions, DialogContent, DialogTitle, List, ListItem, ListItemButton, ListItemText } from '@mui/material';
+export { Dialog, DialogActions, DialogContent, DialogTitle, List, ListItem, ListItemButton, ListItemText, ListSubheader } from '@mui/material';
+
+// Tema e responsividade (cores e pontos de quebra vêm do tema, nunca de literais)
+export { useMediaQuery, useTheme } from '@mui/material';
 
 // Alternância entre visualizações (ex.: Lista/Cards)
 export { ToggleButton, ToggleButtonGroup } from '@mui/material';

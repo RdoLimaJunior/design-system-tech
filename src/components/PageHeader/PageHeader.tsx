@@ -77,7 +77,7 @@ export function PageHeader({
         // Barra de comandos: cobre a largura da área de conteúdo (sangra o respiro do AppShell) e fica no topo ao rolar.
         ...(bar && {
           position: 'sticky',
-          top: 0,
+          top: 'var(--shell-appbar-height, 0px)',
           zIndex: 10,
           mx: { xs: -2, md: -3 },
           mt: { xs: -2, md: -3 },

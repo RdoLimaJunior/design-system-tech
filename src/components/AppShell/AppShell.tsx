@@ -1,55 +1,76 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Box, Drawer, IconButton, useMediaQuery, type Theme } from '@mui/material';
+import { AppBar, Box, Drawer, IconButton, Toolbar, useMediaQuery, type Theme } from '@mui/material';
 import { Menu } from 'lucide-react';
 import { Sidebar, type SidebarProps } from '../Sidebar/Sidebar';
 import { layout } from '../../theme/tokens';
 
-export interface AppShellProps extends Omit<SidebarProps, 'expanded' | 'onToggle' | 'width' | 'embedded'> {
+export interface AppShellProps extends Omit<SidebarProps, 'width'> {
   children: ReactNode;
-  /** Estado inicial da sidebar no desktop. */
-  defaultExpanded?: boolean;
   /** Nome acessível do botão que abre o menu no celular. */
   menuLabel?: string;
 }
 
 /**
- * Estrutura base da aplicação. Três visões: desktop (menu aberto), tablet (menu recolhido em trilho) e celular
- * (menu numa gaveta, aberta por um botão na barra superior). Origem: Layout do Tearis.
+ * Estrutura base da aplicação, no modelo do template de dashboard do MUI: menu lateral permanente de 240px no desktop
+ * e no tablet (≥ md) e, no celular, barra superior com a marca e um botão que abre o menu numa gaveta à direita.
  */
-export function AppShell({ children, defaultExpanded = false, menuLabel = 'Abrir menu', onNavigate, ...sidebar }: AppShellProps) {
+export function AppShell({ children, menuLabel = 'Abrir menu', onNavigate, logo, ...sidebar }: AppShellProps) {
   const celular = useMediaQuery((t: Theme) => t.breakpoints.down('md'));
-  const tablet = useMediaQuery((t: Theme) => t.breakpoints.between('md', 'lg'));
-  const [expanded, setExpanded] = useState(defaultExpanded && !tablet);
   const [gaveta, setGaveta] = useState(false);
 
-  // Ao entrar no tablet o menu recolhe; ao voltar ao desktop, reabre como o padrão da aplicação.
-  useEffect(() => {
-    setExpanded(defaultExpanded && !tablet);
-  }, [tablet, defaultExpanded]);
   useEffect(() => {
     if (!celular) setGaveta(false);
   }, [celular]);
 
-  const width = celular ? '0px' : expanded ? layout.sidebarExpanded : layout.sidebarCollapsed;
+  const menu = (
+    <Sidebar
+      {...sidebar}
+      logo={logo}
+      onNavigate={(item) => {
+        setGaveta(false);
+        onNavigate(item);
+      }}
+    />
+  );
 
   return (
-    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default', '--shell-sidebar-width': width }}>
+    <Box
+      sx={{
+        display: 'flex',
+        minHeight: '100vh',
+        bgcolor: 'background.default',
+        '--shell-sidebar-width': celular ? '0px' : layout.sidebarWidth,
+        '--shell-appbar-height': celular ? layout.appBarHeight : '0px',
+      }}
+    >
       {celular ? (
-        <Drawer open={gaveta} onClose={() => setGaveta(false)} ModalProps={{ keepMounted: false }} slotProps={{ paper: { sx: { width: layout.sidebarExpanded, maxWidth: '85vw' } } }}>
-          <Sidebar
-            {...sidebar}
-            embedded
-            expanded
-            onToggle={() => setGaveta(false)}
-            width="100%"
-            onNavigate={(item) => {
-              setGaveta(false);
-              onNavigate(item);
-            }}
-          />
-        </Drawer>
+        <>
+          <AppBar position="fixed" color="inherit" elevation={0} sx={{ bgcolor: 'background.paper', backgroundImage: 'none', borderBottom: 1, borderColor: 'divider' }}>
+            <Toolbar sx={{ minHeight: layout.appBarHeight, justifyContent: 'space-between' }}>
+              <Box onClick={logo?.onClick} sx={{ display: 'flex', alignItems: 'center' }}>
+                {logo?.node}
+              </Box>
+              <IconButton onClick={() => setGaveta(true)} aria-label={menuLabel} edge="end">
+                <Menu size={22} />
+              </IconButton>
+            </Toolbar>
+          </AppBar>
+          <Drawer
+            anchor="right"
+            open={gaveta}
+            onClose={() => setGaveta(false)}
+            slotProps={{ paper: { sx: { width: layout.sidebarWidth, maxWidth: '85vw', backgroundImage: 'none' } } }}
+          >
+            {menu}
+          </Drawer>
+        </>
       ) : (
-        <Sidebar {...sidebar} onNavigate={onNavigate} expanded={expanded} onToggle={() => setExpanded((e) => !e)} width={width} />
+        <Drawer
+          variant="permanent"
+          sx={{ width: layout.sidebarWidth, flexShrink: 0, '& .MuiDrawer-paper': { width: layout.sidebarWidth, boxSizing: 'border-box', backgroundColor: 'background.paper', backgroundImage: 'none' } }}
+        >
+          {menu}
+        </Drawer>
       )}
       <Box
         component="main"
@@ -58,17 +79,9 @@ export function AppShell({ children, defaultExpanded = false, menuLabel = 'Abrir
           flexGrow: 1,
           minWidth: 0,
           p: { xs: 2, md: 3 },
-          ml: width,
-          transition: (t) => t.transitions.create('margin', { easing: t.transitions.easing.sharp, duration: t.transitions.duration.leavingScreen }),
+          pt: { xs: `calc(${layout.appBarHeight} + 1rem)`, md: 3 },
         }}
       >
-        {celular && (
-          <Box sx={{ mb: 1, mx: -0.5 }}>
-            <IconButton onClick={() => setGaveta(true)} aria-label={menuLabel} edge="start">
-              <Menu size={22} />
-            </IconButton>
-          </Box>
-        )}
         {children}
       </Box>
     </Box>

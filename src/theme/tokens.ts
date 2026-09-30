@@ -79,9 +79,10 @@ export const radius = {
 } as const;
 
 export const layout = {
-  /** Em rem, para acompanhar o zoom de texto (acessibilidade). */
-  sidebarCollapsed: '5rem',
-  sidebarExpanded: '16rem',
+  /** Em rem, para acompanhar o zoom de texto (acessibilidade). 15rem = 240px, como o template de dashboard do MUI. */
+  sidebarWidth: '15rem',
+  /** Altura da barra superior no celular. */
+  appBarHeight: '3.5rem',
 } as const;
 
 /**
@@ -104,44 +105,6 @@ export const surfaces = {
   canvas: neutral[50],
   /** Fundo do item ativo da sidebar clara: o verde-azulado da marca a 10%. */
   tealTint: '#E9F3F2',
-} as const;
-
-/** Cores da sidebar por tom: "brand" (degradê escuro do Tearis) e "light" (Vitrine). */
-export const sidebarTones = {
-  brand: {
-    text: 'rgba(255,255,255,0.85)',
-    hoverText: neutral[0],
-    activeBg: neutral[0],
-    activeText: 'primary.main',
-    hoverBg: 'rgba(255,255,255,0.1)',
-    section: 'rgba(255,255,255,0.6)',
-    separator: 'rgba(255,255,255,0.15)',
-    userBorder: 'rgba(255,255,255,0.1)',
-    userBg: 'rgba(0,0,0,0.1)',
-    avatarBorder: 'rgba(255,255,255,0.5)',
-    name: neutral[0],
-    email: 'rgba(255,255,255,0.7)',
-    logout: 'rgba(255,255,255,0.7)',
-    logoutHover: neutral[0],
-    logoutHoverBg: 'rgba(239,68,68,0.2)',
-  },
-  light: {
-    text: 'var(--ds-n-700)',
-    hoverText: 'text.primary',
-    activeBg: 'var(--ds-teal-tint)',
-    activeText: 'primary.main',
-    hoverBg: 'var(--ds-n-100)',
-    section: 'var(--ds-n-500)',
-    separator: 'var(--ds-n-200)',
-    userBorder: 'var(--ds-n-200)',
-    userBg: 'var(--ds-n-50)',
-    avatarBorder: 'var(--ds-n-200)',
-    name: 'text.primary',
-    email: 'var(--ds-n-500)',
-    logout: 'var(--ds-n-500)',
-    logoutHover: 'error.main',
-    logoutHoverBg: 'var(--ds-error-bg)',
-  },
 } as const;
 
 /** Degradê da sidebar (navy → teal claro). */

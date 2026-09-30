@@ -1,33 +1,21 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Box, Typography } from '@mui/material';
-import { BookOpen, FolderKanban, LayoutDashboard, Lightbulb, Network, Settings } from 'lucide-react';
+import { BookOpen, FolderKanban, LayoutDashboard, Lightbulb, Settings } from 'lucide-react';
 import { AppShell } from './AppShell';
 import type { SidebarItem } from '../Sidebar/Sidebar';
 import { PageHeader } from '../PageHeader/PageHeader';
 import { EmptyState } from '../EmptyState/EmptyState';
-import { neutral } from '../../theme/tokens';
 
 const items: SidebarItem[] = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'projetos', label: 'Projetos', icon: FolderKanban },
-  {
-    id: 'artefatos',
-    label: 'Artefatos',
-    icon: BookOpen,
-    children: [
-      { id: 'arquitetura', label: 'Arquitetura de Processos', icon: Network },
-      { id: 'oportunidades', label: 'Oportunidades', icon: Lightbulb },
-    ],
-  },
-  { id: 'vitrine', label: 'Vitrine de Templates', icon: BookOpen },
-  { id: 'config', label: 'Configurações', icon: Settings },
+  { id: 'artefatos', label: 'Artefatos', icon: BookOpen },
+  { id: 'oportunidades', label: 'Oportunidades', icon: Lightbulb },
 ];
+const sistema: SidebarItem[] = [{ id: 'config', label: 'Configurações', icon: Settings }];
 
-// Placeholder de logo — a Vitrine precisa de marca própria (não usar a logo do Tearis).
-const Logo = ({ small }: { small?: boolean }) => (
-  <Box sx={{ color: neutral[0], fontFamily: '"Manrope", sans-serif', fontWeight: 700, fontSize: small ? 18 : 20 }}>{small ? 'VP' : 'Vitrine Portfolio'}</Box>
-);
+const Logo = () => <Box sx={{ fontFamily: '"Manrope", sans-serif', fontWeight: 700, fontSize: 20 }}>Vitrine Portfolio</Box>;
 
 const meta: Meta<typeof AppShell> = { title: 'Estrutura/AppShell', component: AppShell, parameters: { layout: 'fullscreen' } };
 export default meta;
@@ -39,10 +27,10 @@ export const Vitrine: S = {
     return (
       <AppShell
         items={items}
+        secondaryItems={sistema}
         activeId={active}
         onNavigate={(i) => setActive(i.id)}
-        defaultExpanded
-        logo={{ expanded: <Logo />, collapsed: <Logo small /> }}
+        logo={{ node: <Logo /> }}
         user={{ name: 'Consultor Portfolio', email: 'consultor@portfolio.com.br' }}
         onLogout={() => {}}
       >

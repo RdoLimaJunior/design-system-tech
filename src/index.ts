@@ -10,6 +10,11 @@ export type { GpIconProps } from './icons/createGpIcon';
 // Primitivos (layout e texto do MUI, com o tema aplicado)
 export * from './primitives';
 
+// Gráficos (MUI X Charts) e cartões de indicador
+export * from './charts';
+export { StatCard, type StatCardProps, type StatTrend } from './components/StatCard/StatCard';
+export { ChartCard, type ChartCardProps } from './components/ChartCard/ChartCard';
+
 // Estrutura
 export { AppShell, type AppShellProps } from './components/AppShell/AppShell';
 export { Sidebar, type SidebarProps, type SidebarItem, type SidebarUser } from './components/Sidebar/Sidebar';

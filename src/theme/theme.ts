@@ -133,6 +133,18 @@ export const vitrineTheme: Theme = createTheme({
     MuiDialog: {
       styleOverrides: { paper: { borderRadius: radius.lg } },
     },
+    // Itens de lista do menu lateral (modelo do template de dashboard do MUI): cantos arredondados e seleção com o verde da marca.
+    MuiListItemButton: {
+      styleOverrides: {
+        root: {
+          borderRadius: radius.md,
+          '&.Mui-selected': { backgroundColor: 'var(--ds-teal-tint)', color: 'var(--mui-palette-primary-main)', fontWeight: 600 },
+          '&.Mui-selected:hover': { backgroundColor: 'var(--ds-teal-tint)' },
+          '&.Mui-selected .MuiListItemIcon-root': { color: 'var(--mui-palette-primary-main)' },
+        },
+      },
+    },
+    MuiListItemIcon: { styleOverrides: { root: { minWidth: '2.25rem', color: 'inherit' } } },
   },
 });
 
