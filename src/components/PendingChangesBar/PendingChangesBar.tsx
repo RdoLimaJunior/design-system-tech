@@ -31,38 +31,39 @@ export function PendingChangesBar({ count, onSave, onDiscard, saving = false, wa
   }, [visible, warnOnUnload]);
 
   return (
-    <Slide direction="up" in={visible} mountOnEnter unmountOnExit>
-      <Paper
-        role="status"
-        elevation={6}
-        sx={{
-          position: 'fixed',
-          left: '50%',
-          bottom: 24,
-          transform: 'translateX(-50%)',
-          zIndex: (t) => t.zIndex.snackbar,
-          display: 'flex',
-          alignItems: 'center',
-          gap: 2,
-          px: 2.5,
-          py: 1.5,
-          bgcolor: brand.navy,
-          color: neutral[0],
-          borderRadius: 3,
-        }}
-      >
-        <Typography variant="body2" fontWeight={600}>
-          {shownCount === 1 ? '1 alteração não salva' : `${shownCount} alterações não salvas`}
-        </Typography>
-        <Box sx={{ display: 'flex', gap: 1 }}>
-          <Button size="small" onClick={onDiscard} disabled={saving} sx={{ color: neutral[0] }}>
-            Descartar
-          </Button>
-          <Button size="small" variant="contained" onClick={onSave} disabled={saving}>
-            {saving ? 'Salvando…' : 'Salvar alterações'}
-          </Button>
-        </Box>
-      </Paper>
-    </Slide>
+    // Faixa fixa que cobre só a área de conteúdo (à direita da sidebar) e centraliza a barra. O Slide anima a barra
+    // (transform), por isso o posicionamento fica nesta faixa e não no próprio transform da barra.
+    <Box
+      sx={{
+        position: 'fixed',
+        left: 'var(--shell-sidebar-width, 0px)',
+        right: 0,
+        bottom: 24,
+        display: 'flex',
+        justifyContent: 'center',
+        pointerEvents: 'none',
+        zIndex: (t) => t.zIndex.snackbar,
+      }}
+    >
+      <Slide direction="up" in={visible} mountOnEnter unmountOnExit>
+        <Paper
+          role="status"
+          elevation={6}
+          sx={{ pointerEvents: 'auto', display: 'flex', alignItems: 'center', gap: 2, px: 2.5, py: 1.5, mx: 2, bgcolor: brand.navy, color: neutral[0], borderRadius: 3, maxWidth: '100%' }}
+        >
+          <Typography variant="body2" fontWeight={600}>
+            {shownCount === 1 ? '1 alteração não salva' : `${shownCount} alterações não salvas`}
+          </Typography>
+          <Box sx={{ display: 'flex', gap: 1 }}>
+            <Button size="small" onClick={onDiscard} disabled={saving} sx={{ color: neutral[0] }}>
+              Descartar
+            </Button>
+            <Button size="small" variant="contained" onClick={onSave} disabled={saving}>
+              {saving ? 'Salvando…' : 'Salvar alterações'}
+            </Button>
+          </Box>
+        </Paper>
+      </Slide>
+    </Box>
   );
 }

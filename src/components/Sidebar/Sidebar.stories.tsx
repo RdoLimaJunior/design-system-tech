@@ -19,9 +19,9 @@ const items: SidebarItem[] = [
       { id: 'oportunidades', label: 'Oportunidades de melhoria', icon: Lightbulb },
     ],
   },
-  { id: 'vitrine', label: 'Vitrine de Templates', icon: BookOpen },
-  { id: 'manual', label: 'Manual (link externo)', icon: BookOpen, href: 'https://example.com' },
-  { id: 'config', label: 'Configurações', icon: Settings },
+  { id: 'vitrine', label: 'Vitrine de Templates', icon: BookOpen, section: 'Catálogo' },
+  { id: 'manual', label: 'Manual (link externo)', icon: BookOpen, href: 'https://example.com', section: 'Catálogo' },
+  { id: 'config', label: 'Configurações', icon: Settings, section: 'Sistema' },
 ];
 
 const Logo = ({ small }: { small?: boolean }) => (
@@ -53,6 +53,7 @@ function Demo({ startExpanded, startActive }: { startExpanded: boolean; startAct
         width={expanded ? layout.sidebarExpanded : layout.sidebarCollapsed}
         logo={{ expanded: <Logo />, collapsed: <Logo small /> }}
         user={{ name: 'Consultor Portfolio', email: 'consultor@portfolio.com.br' }}
+        onUserClick={() => setActive('perfil')}
         onLogout={() => {}}
       />
     </Box>

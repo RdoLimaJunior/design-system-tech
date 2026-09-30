@@ -1,5 +1,5 @@
 import { useState, type ComponentType, type ReactNode } from 'react';
-import { Avatar, Box, Button, Collapse, IconButton, Tooltip, Typography } from '@mui/material';
+import { Avatar, Box, Button, ButtonBase, Collapse, IconButton, Tooltip, Typography } from '@mui/material';
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, LogOut, type LucideProps } from 'lucide-react';
 import { gradients, neutral } from '../../theme/tokens';
 
@@ -7,6 +7,11 @@ export interface SidebarItem {
   id: string;
   label: string;
   icon: ComponentType<LucideProps>;
+  /**
+   * Seção do menu. Quando muda de um item para o seguinte, começa um novo grupo: com o menu aberto aparece o título
+   * (se não for vazio); recolhido, uma linha separa os grupos.
+   */
+  section?: string;
   /** Link externo (abre em nova aba). */
   href?: string;
   /** Subitens (vira acordeão). */
@@ -31,11 +36,15 @@ export interface SidebarProps {
   /** Logo para sidebar expandida e recolhida (cada produto passa a sua). */
   logo?: { expanded: ReactNode; collapsed: ReactNode; onClick?: () => void };
   user?: SidebarUser;
+  /** Quando informado, o bloco do usuário vira um botão (ex.: abrir "Meu perfil"). */
+  onUserClick?: () => void;
+  /** Nome acessível do bloco do usuário quando ele é clicável. */
+  userActionLabel?: string;
   onLogout?: () => void;
 }
 
 /** Navegação lateral recolhível, com degradê da marca. Origem: Tearis (generalizada — sem rotas fixas). */
-export function Sidebar({ items, activeId, onNavigate, expanded, onToggle, width, logo, user, onLogout }: SidebarProps) {
+export function Sidebar({ items, activeId, onNavigate, expanded, onToggle, width, logo, user, onUserClick, userActionLabel = 'Meu perfil', onLogout }: SidebarProps) {
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
 
   const navSx = (active: boolean) => ({
@@ -130,21 +139,46 @@ export function Sidebar({ items, activeId, onNavigate, expanded, onToggle, width
       )}
 
       <Box sx={{ flex: 1, p: 1, display: 'flex', flexDirection: 'column', gap: 0.5, overflowY: 'auto', overflowX: 'hidden' }}>
-        {items.map((it) => (it.children?.length ? renderGroup(it) : renderLeaf(it)))}
+        {items.map((it, i) => {
+          const novaSecao = i > 0 && (it.section ?? '') !== (items[i - 1]?.section ?? '');
+          return (
+            <Box key={it.id} sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+              {novaSecao &&
+                (expanded && it.section ? (
+                  <Typography variant="overline" component="p" sx={{ m: 0, mt: 1.5, px: 2, color: 'rgba(255,255,255,0.6)', lineHeight: 2 }}>
+                    {it.section}
+                  </Typography>
+                ) : (
+                  <Box role="separator" sx={{ my: 1, mx: expanded ? 2 : 1, borderTop: '1px solid rgba(255,255,255,0.15)' }} />
+                ))}
+              {it.children?.length ? renderGroup(it) : renderLeaf(it)}
+            </Box>
+          );
+        })}
       </Box>
 
       {user && (
         <Box sx={{ borderTop: '1px solid rgba(255,255,255,0.1)', bgcolor: 'rgba(0,0,0,0.1)', p: expanded ? 2 : 1, mt: 'auto' }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, justifyContent: expanded ? 'flex-start' : 'center' }}>
-            <Avatar src={user.avatarUrl} alt={user.name} sx={{ width: 40, height: 40, border: '2px solid rgba(255,255,255,0.5)' }}>
-              {user.name.charAt(0)}
-            </Avatar>
-            {expanded && (
-              <Box sx={{ overflow: 'hidden' }}>
-                <Typography variant="body2" sx={{ color: neutral[0], fontWeight: 700 }} noWrap>{user.name}</Typography>
-                {user.email && <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.7)' }} noWrap>{user.email}</Typography>}
-              </Box>
-            )}
+            <Tooltip title={!expanded && onUserClick ? userActionLabel : ''} placement="right" arrow>
+              <ButtonBase
+                component={onUserClick ? 'button' : 'div'}
+                onClick={onUserClick}
+                disabled={!onUserClick}
+                aria-label={onUserClick ? userActionLabel : undefined}
+                sx={{ display: 'flex', alignItems: 'center', gap: 1.5, minWidth: 0, flex: expanded ? 1 : 'none', textAlign: 'left', borderRadius: 2, p: 0.5, m: -0.5, '&:hover': onUserClick ? { bgcolor: 'rgba(255,255,255,0.1)' } : undefined, '&.Mui-disabled': { opacity: 1 } }}
+              >
+                <Avatar src={user.avatarUrl} alt={user.name} sx={{ width: 40, height: 40, border: '2px solid rgba(255,255,255,0.5)' }}>
+                  {user.name.charAt(0)}
+                </Avatar>
+                {expanded && (
+                  <Box sx={{ overflow: 'hidden' }}>
+                    <Typography variant="body2" sx={{ color: neutral[0], fontWeight: 700 }} noWrap>{user.name}</Typography>
+                    {user.email && <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.7)' }} noWrap>{user.email}</Typography>}
+                  </Box>
+                )}
+              </ButtonBase>
+            </Tooltip>
             {expanded && onLogout && (
               <IconButton onClick={onLogout} aria-label="Sair" sx={{ ml: 'auto', color: 'rgba(255,255,255,0.7)', '&:hover': { color: neutral[0], bgcolor: 'rgba(239,68,68,0.2)' } }}>
                 <LogOut size={18} />

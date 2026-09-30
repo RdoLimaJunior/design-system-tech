@@ -14,7 +14,7 @@ export function AppShell({ children, defaultExpanded = false, ...sidebar }: AppS
   const [expanded, setExpanded] = useState(defaultExpanded);
   const width = expanded ? layout.sidebarExpanded : layout.sidebarCollapsed;
   return (
-    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default' }}>
+    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default', '--shell-sidebar-width': `${width}px` }}>
       <Sidebar {...sidebar} expanded={expanded} onToggle={() => setExpanded((e) => !e)} width={width} />
       <Box
         component="main"
