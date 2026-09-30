@@ -2,8 +2,23 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Info, LayoutGrid, List as ListIcon } from 'lucide-react';
 import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
   Alert,
+  Autocomplete,
   Avatar,
+  Breadcrumbs,
+  Drawer,
+  ListItemIcon,
+  Menu,
+  Popover,
+  Snackbar,
+  Step,
+  StepLabel,
+  Stepper,
+  Badge,
+  Pagination,
   Box,
   Button,
   Card,
@@ -266,6 +281,125 @@ export const Alertas: StoryObj = {
       <Alert severity="success">Operação concluída.</Alert>
       <Alert severity="warning">Atenção: verifique antes de salvar.</Alert>
       <Alert severity="error">Não foi possível falar com a API. Tente de novo em instantes.</Alert>
+    </Stack>
+  ),
+};
+
+export const MenuSuspenso: StoryObj = {
+  render: () => {
+    const [ancora, setAncora] = useState<HTMLElement | null>(null);
+    return (
+      <>
+        <Button variant="contained" onClick={(e) => setAncora(e.currentTarget)}>
+          Novo
+        </Button>
+        <Menu anchorEl={ancora} open={!!ancora} onClose={() => setAncora(null)}>
+          {['Macroprocesso', 'Processo', 'Subprocesso'].map((t) => (
+            <MenuItem key={t} onClick={() => setAncora(null)}>
+              <ListItemIcon>
+                <Info size={18} />
+              </ListItemIcon>
+              {t}
+            </MenuItem>
+          ))}
+        </Menu>
+      </>
+    );
+  },
+};
+
+export const BuscaEmLista: StoryObj = {
+  render: () => <Autocomplete options={['1.1 Planejamento', '1.2 Governança', '2.1 Comercial']} renderInput={(params) => <TextField {...params} label="Macroprocesso" />} sx={{ maxWidth: 320 }} />,
+};
+
+export const TrilhaDeNavegacao: StoryObj = {
+  render: () => (
+    <Breadcrumbs aria-label="Onde você está">
+      <Link href="#">Projetos</Link>
+      <Link href="#">Mapeamento de Processos</Link>
+      <Typography color="text.primary">A04 · Arquitetura de Processos</Typography>
+    </Breadcrumbs>
+  ),
+};
+
+export const AjudaContextual: StoryObj = {
+  render: () => {
+    const [ancora, setAncora] = useState<HTMLElement | null>(null);
+    return (
+      <>
+        <IconButton aria-label="Ajuda" onClick={(e) => setAncora(e.currentTarget)}>
+          <Info size={18} />
+        </IconButton>
+        <Popover open={!!ancora} anchorEl={ancora} onClose={() => setAncora(null)}>
+          <Typography variant="body2" sx={{ p: 2, maxWidth: 280 }}>
+            Alta: impacto estratégico, financeiro, legal ou direto no cliente.
+          </Typography>
+        </Popover>
+      </>
+    );
+  },
+};
+
+export const AvisoRapido: StoryObj = {
+  render: () => {
+    const [aberto, setAberto] = useState(false);
+    return (
+      <>
+        <Button onClick={() => setAberto(true)}>Salvar</Button>
+        <Snackbar open={aberto} autoHideDuration={4000} onClose={() => setAberto(false)}>
+          <Alert severity="success" variant="filled" onClose={() => setAberto(false)}>
+            Alterações salvas
+          </Alert>
+        </Snackbar>
+      </>
+    );
+  },
+};
+
+export const PainelLateral: StoryObj = {
+  render: () => {
+    const [aberto, setAberto] = useState(false);
+    return (
+      <>
+        <Button onClick={() => setAberto(true)}>Detalhes da linha</Button>
+        <Drawer anchor="right" open={aberto} onClose={() => setAberto(false)}>
+          <Box sx={{ p: 3, width: 360 }}>
+            <Typography variant="h6">1.1.3 Gerir riscos corporativos</Typography>
+          </Box>
+        </Drawer>
+      </>
+    );
+  },
+};
+
+export const SecoesRecolhiveis: StoryObj = {
+  render: () => (
+    <Accordion defaultExpanded={false}>
+      <AccordionSummary>Mais detalhes</AccordionSummary>
+      <AccordionDetails>Mapeamento, entrega, classificação…</AccordionDetails>
+    </Accordion>
+  ),
+};
+
+export const Passos: StoryObj = {
+  render: () => (
+    <Stepper activeStep={1}>
+      {['Iniciação', 'Diagnóstico', 'Estruturação', 'Evolução', 'Encerramento'].map((e) => (
+        <Step key={e}>
+          <StepLabel>{e}</StepLabel>
+        </Step>
+      ))}
+    </Stepper>
+  ),
+};
+
+export const ContadorEPaginacao: StoryObj = {
+  render: () => (
+    <Stack spacing={2} sx={{ alignItems: 'flex-start' }}>
+      <Badge badgeContent={3} color="primary">
+        <Button>Alertas</Button>
+      </Badge>
+      <Pagination count={10} />
     </Stack>
   ),
 };

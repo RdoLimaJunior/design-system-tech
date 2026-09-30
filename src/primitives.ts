@@ -31,6 +31,12 @@ export {
 // Formulário
 export { Checkbox, FormControlLabel, FormHelperText, InputAdornment, MenuItem, Switch, TextField } from '@mui/material';
 
+// Menus, busca, navegação e ajuda contextual (30/09/2026: componentes que a Vitrine pedia e o DS não tinha)
+export { Autocomplete, Breadcrumbs, ListItemIcon, Menu, Pagination, Popover } from '@mui/material';
+
+// Estrutura e feedback: aviso rápido, painel lateral, seções recolhíveis, passos, contador
+export { Accordion, AccordionDetails, AccordionSummary, Badge, Drawer, Snackbar, Step, StepLabel, Stepper } from '@mui/material';
+
 // Tabela simples (listas curtas; grade rica = DataTable)
 export { Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 
@@ -46,13 +52,16 @@ export { Tab, Tabs } from '@mui/material';
 export type {
   AlertProps,
   BoxProps,
+  AutocompleteProps,
   ButtonProps,
   CardProps,
   ChipProps,
   DialogProps,
+  DrawerProps,
   GridProps,
   LinkProps,
   PaperProps,
+  SnackbarProps,
   StackProps,
   TextFieldProps,
   ToggleButtonGroupProps,
